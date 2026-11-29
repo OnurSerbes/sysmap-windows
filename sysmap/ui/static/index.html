@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sysmap</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">sysmap <span class="muted" data-i18n="brand_sub"></span></div>
+    <select id="analysisSel" title="analysis"></select>
+    <div id="summary" class="summary"></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="graph" class="active" data-i18n="tab_graph"></button>
+      <button data-view="focus" data-i18n="tab_focus"></button>
+      <button data-view="table" data-i18n="tab_table"></button>
+    </nav>
+    <button id="langBtn" class="lang-btn"></button>
+  </header>
+
+  <main class="layout">
+    <aside class="side">
+      <input id="q" type="search" data-i18n-ph="search_ph" autocomplete="off">
+      <div class="filter-group">
+        <div class="fg-title" data-i18n="f_class"></div>
+        <div id="clsChips" class="chips"></div>
+      </div>
+      <div class="filter-group">
+        <div class="fg-title" data-i18n="f_type"></div>
+        <div id="typeChips" class="chips"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="showSystem"> <span data-i18n="show_system"></span></label>
+      <label class="check"><input type="checkbox" id="showHidden"> <span data-i18n="show_hidden"></span></label>
+      <label class="check"><input type="checkbox" id="showFiles"> <span data-i18n="show_files"></span></label>
+      <div class="list-head"><span id="listCount"></span></div>
+      <div id="list" class="list"></div>
+    </aside>
+
+    <section class="center">
+      <div id="graphView" class="view">
+        <canvas id="cv"></canvas>
+        <div class="legend" id="legend"></div>
+        <div class="hint" data-i18n="graph_hint"></div>
+        <button class="relayout" id="relayout" data-i18n="relayout"></button>
+      </div>
+      <div id="focusView" class="view hidden">
+        <div class="focus-head">
+          <span data-i18n="focus_left"></span>
+          <span data-i18n="focus_right"></span>
+        </div>
+        <div class="focus-scroll"><svg id="focusSvg"></svg></div>
+      </div>
+      <div id="tableView" class="view hidden">
+        <div class="table-bar"><span id="tableCount"></span><button id="csvBtn" data-i18n="csv"></button></div>
+        <div class="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <aside class="detail" id="detail"></aside>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

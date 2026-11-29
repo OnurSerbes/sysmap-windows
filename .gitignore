@@ -1,0 +1,18 @@
+# Scan output: contains this machine's installed software, paths, user and computer name.
+snapshots/
+*.snapshot.json
+
+# Local configuration (keep list, trusted signers)
+sysmap.config.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
